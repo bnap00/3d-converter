@@ -62,8 +62,8 @@
     --on-accent: #18181b;
     --accent-soft: #1d140e;
     --accent-soft-border: #43281a;
-    --band: #fb923c;
-    --on-band: #18181b;
+    --band: #431407;
+    --on-band: #fed7aa;
     --inverse: #18181b;
     --on-inverse: #f4f4f5;
     --danger: #f87171;
@@ -168,12 +168,12 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-copy { padding-top: 40px; position: sticky; top: calc(var(--nav-h) + 32px); }
 .eyebrow {
   display: inline-block; font-family: var(--mono); font-size: 12px; text-transform: uppercase;
-  letter-spacing: .12em; color: var(--accent); margin-bottom: 20px;
+  letter-spacing: .12em; color: var(--muted); margin-bottom: 20px;
 }
 h1 {
-  font-size: clamp(2.75rem, 5.2vw, 4.25rem);
-  line-height: 1;
-  letter-spacing: -.045em;
+  font-size: clamp(2.75rem, 5.2vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
   font-weight: 650;
   text-wrap: balance;
 }
@@ -195,7 +195,7 @@ h1 {
 }
 .io { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; }
 .io span {
-  padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted);
+  padding: 3px 7px; border-radius: var(--r-control); border: 1px solid var(--border); color: var(--muted);
 }
 .io .io-to { border: 0; padding-inline: 2px; }
 .io .io-out { color: var(--accent); border-color: var(--accent-soft-border); background: var(--accent-soft); }
@@ -239,7 +239,7 @@ h1 {
 .segmented-options label { position: relative; }
 .segmented-options input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .segmented-options span {
-  display: block; padding: 6px 14px; border-radius: 6px; font-size: 14px; color: var(--muted);
+  display: block; padding: 6px 14px; border-radius: var(--r-control); font-size: 14px; color: var(--muted);
   transition: background-color .2s var(--ease), color .2s var(--ease), transform .12s var(--ease);
 }
 .segmented-options label:active span { transform: scale(.97); }
@@ -358,7 +358,7 @@ h1 {
 .cell-folder { grid-column: span 5; }
 .exts { list-style: none; margin: auto 0 0; padding: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .exts li {
-  font-family: var(--mono); font-size: 13px; padding: 5px 10px; border-radius: 6px;
+  font-family: var(--mono); font-size: 13px; padding: 5px 10px; border-radius: var(--r-control);
   background: var(--surface-2); border: 1px solid var(--border);
 }
 
@@ -378,31 +378,31 @@ h1 {
 .topbar { background: var(--band); color: var(--on-band); }
 .topbar-inner { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-block: 6px; font-size: 14px; }
 .topbar-icon { width: 20px; height: 20px; opacity: .9; }
-.topbar h2 { font-size: 14px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; }
+.topbar-title { font-size: 14px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; }
 .topbar p { opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .topbar .btn { margin-left: auto; height: 32px; padding: 0 12px; font-size: 13px; }
 .topbar .btn .icon { width: 16px; height: 16px; }
 
-/* How-to: a flow of three steps joined by a connector, no cards */
-.howto { padding-top: 128px; }
-.howto-head { max-width: 65ch; }
-.howto-intro { margin-top: 16px; color: var(--muted); font-size: 17px; text-wrap: pretty; }
-.howto-list {
-  list-style: none; margin: 48px 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px;
+/* How-to: intro on the left, the steps run down a dashed connector on the right */
+.howto {
+  padding-top: 128px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start;
 }
-.howto-list li { position: relative; }
+.howto-head { max-width: 65ch; position: sticky; top: calc(var(--nav-h) + 32px); }
+.howto-intro { margin-top: 16px; color: var(--muted); font-size: 17px; text-wrap: pretty; }
+.howto-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+.howto-list li { position: relative; padding-left: 68px; min-height: 48px; }
 .howto-list li:not(:last-child)::after {
-  content: ""; position: absolute; top: 24px; left: 64px; right: -36px;
-  border-top: 1.5px dashed var(--border-strong);
+  content: ""; position: absolute; top: 56px; bottom: -32px; left: 24px;
+  border-left: 1.5px dashed var(--border-strong);
 }
 .step-icon {
-  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px;
+  position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 48px; height: 48px;
   border-radius: var(--r-control); background: var(--surface); border: 1px solid var(--border); color: var(--accent);
 }
 .step-icon .icon { width: 22px; height: 22px; }
 .howto-list li:first-child .step-icon { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.howto-list h3 { font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
+.howto-list h3 { font-size: 18px; font-weight: 600; letter-spacing: -.015em; padding-top: 11px; }
 .howto-list p { color: var(--muted); margin-top: 6px; }
 
 /* FAQ */
@@ -601,6 +601,8 @@ h1 {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; padding-bottom: 72px; }
   .hero-copy { position: static; padding-top: 0; }
   .faq { grid-template-columns: 1fr; gap: 20px; }
+  .howto { grid-template-columns: 1fr; gap: 40px; }
+  .howto-head { position: static; }
   .faq h2 { position: static; }
   .cell-private, .cell-quality, .cell-folder, .cell-preview { grid-column: span 12; }
   .fins-tool[data-state="ready"] { grid-template-columns: minmax(0, 1fr); }
@@ -627,10 +629,9 @@ h1 {
   .topbar p, .topbar-icon { display: none; }
   .howto, .faq { padding-top: 80px; }
   .faq { padding-bottom: 80px; }
-  .howto-list { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
-  .howto-list li { padding-left: 68px; }
-  .howto-list .step-icon { position: absolute; left: 0; top: 0; margin: 0; }
-  .howto-list li:not(:last-child)::after { top: 56px; bottom: -24px; left: 24px; right: auto; border-top: 0; border-left: 1.5px dashed var(--border-strong); }
+  .howto { gap: 32px; }
+  .howto-list { gap: 32px; }
+  .howto-list li:not(:last-child)::after { bottom: -24px; }
   .converter[data-has-items="true"] .dropzone { grid-template-columns: auto 1fr; }
   .fins-hero { padding-top: 40px; padding-bottom: 24px; }
   .fins-tool[data-state="ready"] .fins-stage { min-height: 420px; }
