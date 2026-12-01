@@ -44,7 +44,7 @@ export function mountView(stage, handlers) {
   let selected = null;
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
+  controls.enableDamping = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function setPart(tris, { frame = true } = {}) {
     if (part) { world.remove(part); part.geometry.dispose(); }

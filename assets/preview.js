@@ -38,7 +38,8 @@ export function mountPreview(stage, buffers) {
   const sphere = box.getBoundingSphere(new THREE.Sphere());
   const r = sphere.radius || 1;
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
+  // Inertial orbiting keeps the camera drifting after release, so skip it for reduced motion.
+  controls.enableDamping = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   controls.target.copy(sphere.center);
   camera.position.copy(sphere.center).add(new THREE.Vector3(1, 0.8, 1.2).normalize().multiplyScalar(r * 2.8));
   camera.near = r / 100;
