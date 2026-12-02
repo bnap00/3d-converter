@@ -161,6 +161,7 @@ function addFiles(fileList, source) {
 
   const skipped = [];
   const exts = new Set();
+  let added = 0;
   for (const file of files) {
     const ext = file.name.split(".").pop().toLowerCase();
     const format = FORMATS[ext];
@@ -170,6 +171,7 @@ function addFiles(fileList, source) {
     const id = `f${++seq}`;
     const el = els.rowTemplate.content.firstElementChild.cloneNode(true);
     el.dataset.id = id;
+    el.style.setProperty("--i", added++); // staggers the row entrance, capped in CSS
     el.querySelector(".row-name").textContent = file.name;
     el.querySelector(".row-name").title = file.name;
     els.queue.append(el);
@@ -402,8 +404,10 @@ async function openPreview(item) {
 }
 
 els.preview.addEventListener("close", () => {
-  if (closePreview) closePreview();
+  // Tear down after the 150ms fade-out, so the model stays visible while the dialog leaves.
+  const done = closePreview;
   closePreview = null;
+  if (done) setTimeout(done, 160);
 });
 els.previewClose.addEventListener("click", () => els.preview.close());
 els.preview.addEventListener("click", (e) => { if (e.target === els.preview) els.preview.close(); });
