@@ -336,16 +336,18 @@ let fflatePromise;
 const loadFflate = () => (fflatePromise ??= import("/vendor/fflate@0.8.3/fflate.js"));
 
 async function saveZip(outputs, filename) {
-  const { zip } = await loadFflate();
+  // zipSync, not zip: fflate's async zip runs in a worker made from a blob: URL,
+  // which the CSP (worker-src 'self') blocks, so no ZIP was ever produced.
+  const { zipSync } = await loadFflate();
   const entries = {};
   for (const o of outputs) {
     let name = o.name;
     for (let n = 2; entries[name]; n++) name = o.name.replace(/\.stl$/i, `-${n}.stl`);
     entries[name] = new Uint8Array(o.data);
   }
-  const data = await new Promise((resolve, reject) =>
-    zip(entries, { level: 6 }, (err, out) => (err ? reject(err) : resolve(out)))
-  );
+  // Let the "Zipping" label paint before the main thread is busy.
+  await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  const data = zipSync(entries, { level: 6 });
   saveBlob(new Blob([data], { type: "application/zip" }), filename);
 }
 
