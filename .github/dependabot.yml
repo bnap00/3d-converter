@@ -1,3 +1,6 @@
+# The site has no package manifest: three, fflate and occt-import-js are
+# vendored under vendor/ at pinned versions, so Dependabot cannot see them.
+# Only the GitHub Actions workflow pins are watched here.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -6,3 +9,10 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
